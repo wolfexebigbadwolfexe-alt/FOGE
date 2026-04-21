@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>𓁹 fuja </title>
+<style>
+body {
+  margin:0;
+  background:black;
+  overflow:hidden;
+  color:red;
+  font-family:Arial;
+}
+
+.center {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  font-size:40px;
+  text-align:center;
+  animation:glitch 0.2s infinite;
+}
+
+@keyframes glitch {
+  0% { transform:translate(-50%,-50%) }
+  50% { transform:translate(-49%,-51%) }
+  100% { transform:translate(-50%,-50%) }
+}
+
+.eye {
+  position:absolute;
+  color:white;
+  font-size:20px;
+}
+
+@keyframes tremer {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(5px, -5px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(5px, 5px); }
+  100% { transform: translate(0, 0); }
+}
+
+.tremendo {
+  animation: tremer 0.1s infinite;
+}
+
+.texto-caos {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* OLHO FINAL */
+.olho-final {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  animation: caosOlho 0.15s infinite;
+}
+
+.olho-final img {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes caosOlho {
+  0% { transform: translate(0,0) scale(1) rotate(0deg); }
+  25% { transform: translate(20px,-20px) scale(1.2) rotate(10deg); }
+  50% { transform: translate(-20px,20px) scale(0.8) rotate(-10deg); }
+  75% { transform: translate(15px,15px) scale(1.3) rotate(8deg); }
+  100% { transform: translate(0,0) scale(1) rotate(0deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">EU IREI CAPTURÁ-LO FABIO</div>
+
+<audio id="som" loop>
+  <source src="https://www.myinstants.com/media/sounds/you-are-an-idiot.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ativa som com toque
+document.addEventListener("click", () => {
+  document.getElementById("som").play();
+}, { once: true });
+
+// cria olhos iniciais
+function criarOlho(){
+  const e = document.createElement("div");
+  e.className="eye";
+  e.innerText="𓁹";
+  e.style.left=Math.random()*window.innerWidth+"px";
+  e.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(e);
+}
+setInterval(criarOlho,100);
+
+// 40s → caos texto + tremedeira
+setTimeout(() => {
+  document.body.classList.add("tremendo");
+
+  const audio = document.getElementById("som");
+  if (audio) audio.volume = 1.0;
+
+  setInterval(() => {
+    const txt = document.createElement("div");
+    txt.className = "texto-caos";
+    txt.innerText = "VOU PEGAR VOCÊ";
+
+    txt.style.left = Math.random() * window.innerWidth + "px";
+    txt.style.top = Math.random() * window.innerHeight + "px";
+
+    document.body.appendChild(txt);
+  }, 100);
+
+}, 40000);
+
+// 80s → OLHO FINAL INSANO
+setTimeout(() => {
+
+  document.body.innerHTML = "";
+  document.body.style.background = "black";
+
+  setInterval(() => {
+    const olho = document.createElement("div");
+    olho.className = "olho-final";
+
+    const img = document.createElement("img");
+    img.src = "https://media.tenor.com/bCNb1ZLPFoMAAAAM/creepy.gif"; // OLHO ONLINE
+
+    olho.appendChild(img);
+
+    olho.style.left = Math.random() * window.innerWidth + "px";
+    olho.style.top = Math.random() * window.innerHeight + "px";
+
+    const size = 100 + Math.random() * 300;
+    olho.style.width = size + "px";
+    olho.style.height = size + "px";
+
+    document.body.appendChild(olho);
+  }, 30);
+
+}, 80000);
+</script>
+
+</body>
+  </html>
